@@ -15,13 +15,12 @@ int run(int x) {
     return x * 2;
 }
 
-int main() {
-    Derived* obj = new Derived();
+int main_() {
+    Base* obj = new Derived();
     Derived obj2 = Derived();
     int count = 10'000'000;
 
     auto start = std::chrono::high_resolution_clock::now();
-
     for (int i = 0; i <= count; ++i) {
         int result = obj->run(i);
     }
@@ -33,7 +32,6 @@ int main() {
     delete obj;
 
     start = std::chrono::high_resolution_clock::now();
-
     for (int i = 0; i <= count; ++i) {
         int result = obj2.run(i);
     }
