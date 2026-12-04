@@ -15,8 +15,7 @@ bool Contains(const std::unordered_set<int>& set, int value) {
     return set.find(value) != set.end();
 }
 
-int main()
-{
+void TestContainsPerformance() {
     std::unordered_set<int> set;
     std::vector<int> vec;
     long length = 10'000'000;
@@ -42,6 +41,12 @@ int main()
 
     std::cout << "Time taken to check in vector: " << duration_vec << " ms" << std::endl;
     std::cout << "The complexity of search: " << "O(n)" << std::endl;
+}
+
+
+int main()
+{
+    TestContainsPerformance();
 
     return 0;
 }
